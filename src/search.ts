@@ -26,12 +26,14 @@ export function searcher(pages: Indexed[]) {
       let total = e.page.error ? -4 : 0;
       for (const { w, whole } of terms) {
         const times = (t: string) => t.match(whole)?.length ?? 0;
-        const starts = (t: string) => t.startsWith(w) || t.includes(` ${w}`) || t.includes(`:${w}`);
+        const starts = (t: string) => t.startsWith(w) || t.includes(` ${w}`) || t.includes(`:${w}`) || t.includes(`.${w}`);
         const rate = (t: string, start: number, inside: number) => starts(t) ? start : t.includes(w) ? inside : 0;
         const found = rate(e.title, e.heading ? 12 : 34, 8) + rate(e.heading, 22, 8) + rate(e.body, 3, 1);
         if (!found) return 0;
         const inBody = times(e.body);
-        total += found + 3 * Math.min(inBody, 5) + (times(e.heading) ? 6 : 0) + (e.page.id.startsWith("lynx-") && inBody ? 8 : 0);
+        total += found + 3 * Math.min(inBody, 5) + (times(e.heading) ? 6 : 0) + (/^std\/\w+$/.test(e.page.id) && inBody ? 8 : 0)
+          // `add` finds List.add, and `list` List
+          + (!e.heading && e.title.split(/[.:]/).at(-1) === w ? 24 : 0);
       }
       return total;
     };

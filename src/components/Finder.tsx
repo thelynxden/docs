@@ -6,7 +6,7 @@ const suggested: Hit[] = [
   ["install", "Install Lynx", "Get the installer for Windows, macOS or Linux"],
   ["first-project", "Your first project", "Create, run and test a project with Den"],
   ["null-safety", "Null safety", "How ?, ?., ?? and !! work, and when a check is enough"],
-  ["lynx-collections", "lynx:collections", "List, Map, Set and sorting"],
+  ["std/collections", "lynx:collections", "List, Map, Set and sorting"],
   ["errors", "Error codes", "What each compiler error means, with a fix"],
 ].map(([id, title, text]) => ({ href: `/${id}`, title: title!, heading: "", text: text! }));
 

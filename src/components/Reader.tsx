@@ -17,6 +17,7 @@ export function Reader({ page }: { page: Page }) {
     <div className="wrap grid grid-cols-[minmax(0,1fr)] items-start gap-12 md:grid-cols-[230px_minmax(0,720px)] md:justify-start xl:grid-cols-[230px_minmax(0,720px)_200px] xl:justify-between">
       <nav ref={side} aria-label="Documentation" className={`${column} md:block`}><Menu current={current} /></nav>
       <article className="min-w-0 pt-10 pb-[100px]">
+        {page.trail && <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap gap-2 text-slate">{page.trail.map(([id, title]) => <span key={id} className="after:ml-2 after:content-['/']"><a href={`/${id}`} className="underline underline-offset-[0.2em] hover:text-ink">{title}</a></span>)}</nav>}
         <h1 className="display mb-7 animate-focus text-[clamp(2.1rem,4vw,3.3rem)] wrap-anywhere">{page.title}</h1>
         <Prose html={page.html} />
         <footer className="mt-16 grid grid-cols-2 gap-4 border-t-2 border-ink pt-7 text-[1.1rem] font-[650]">
@@ -31,7 +32,7 @@ export function Reader({ page }: { page: Page }) {
 }
 
 function Step({ to: [id, title], label, end }: { to: [string, string]; label: string; end?: boolean }) {
-  return <a href={`/${id}`} className={`underline underline-offset-[0.2em] ${end ? "col-start-2 text-right" : ""}`}><span className={`flex items-center gap-1.5 text-[0.95rem] font-normal text-slate ${end ? "justify-end" : ""}`}>{!end && <ArrowLeft />}{label}{end && <ArrowRight />}</span>{title}</a>;
+  return <a href={`/${id}`} className={`min-w-0 wrap-anywhere underline underline-offset-[0.2em] ${end ? "col-start-2 text-right" : ""}`}><span className={`flex items-center gap-1.5 text-[0.95rem] font-normal text-slate ${end ? "justify-end" : ""}`}>{!end && <ArrowLeft />}{label}{end && <ArrowRight />}</span>{title}</a>;
 }
 
 async function copy(e: MouseEvent) {

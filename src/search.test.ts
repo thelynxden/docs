@@ -12,9 +12,12 @@ test("a pasted compiler message finds its error page", () => {
   assert.equal(first("e0128"), "/E0128");
 });
 test("common words lead to the right page", () => {
-  assert.equal(first("list"), "/lynx-collections");
-  assert.equal(first("json"), "/lynx-json");
+  assert.equal(first("list"), "/std/collections/List");
+  assert.equal(first("json"), "/std/json");
   assert.equal(first("den add"), "/den#den-add");
+  assert.equal(first("List.add"), "/std/collections/List/add");
+  assert.equal(first("substring"), "/std/core/string/substring");
+  assert.equal(first("readLines"), "/std/filesystem/readLines");
   assert.match(first("null")!, /^\/null-safety/);
   assert.match(first("inherit")!, /^\/classes/);
 });

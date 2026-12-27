@@ -3,8 +3,9 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { Marked } from "marked";
+import { libraryPages } from "./library.mjs";
 
 const repo = resolve(process.env.LYNX_REPO ?? "../Lynx");
 const BLOB = "https://github.com/thelynxden/lynx/blob/main/docs/";
@@ -67,6 +68,7 @@ function page(id, title, md, extra = {}) {
     },
     code({ text, lang }) {
       const g = grammars[(lang || "").split(" ")[0]];
+      if (lang === "output") return `<div class="output"><p>Prints</p><pre tabindex="0"><samp>${esc(text)}</samp></pre></div>\n`;
       return `<div class="block"><pre tabindex="0"><code>${g ? paint(text, g) : esc(text)}</code></pre><button class="copy">Copy</button></div>\n`;
     },
     table(token) {
@@ -75,7 +77,7 @@ function page(id, title, md, extra = {}) {
     },
     link({ href, tokens }) {
       const text = this.parser.parseInline(tokens);
-      const to = { "StandardLibrary.md": "/lynx-core", "Grammar.md": "/grammar" }[href] ?? (/^(https?:|#|\/)/.test(href) ? href : BLOB + href);
+      const to = { "StandardLibrary.md": "/std/core", "Grammar.md": "/grammar" }[href] ?? (/^(https?:|#|\/)/.test(href) ? href : BLOB + href);
       return `<a href="${to}">${text}</a>`;
     },
   } });
@@ -102,10 +104,8 @@ add("Start here", [
 ]);
 const chapter = n => { const c = chapters[n]; return page(c.slug, c.title, c.body, { refs: true, edit: "https://github.com/thelynxden/lynx/edit/main/docs/Specification.md" }); };
 for (const [group, list] of MENU) add(group, list.map(chapter));
-add("Standard library", std.split(/^## (?=`lynx:)/m).slice(1).map(m => {
-  const name = m.match(/^`(lynx:\w+)`/)[1];
-  return page(slug(name), name, m.slice(m.indexOf("\n") + 1), { refs: true, edit: "https://github.com/thelynxden/lynx/edit/main/docs/StandardLibrary.md" });
-}));
+const library = libraryPages(repo, Object.fromEntries(std.split(/^## (?=`lynx:)/m).slice(1).map(m => [m.match(/^`(lynx:\w+)`/)[1], m.slice(m.indexOf("\n") + 1)])), page);
+add("Standard library", library.filter(p => !p.parent));
 
 // go run would rebuild Den for every command
 const work = mkdtempSync(join(tmpdir(), "lynx-docs-")), den = join(work, "den.exe");
@@ -132,8 +132,9 @@ const explain = code => readFileSync(join(repo, "crates/lynx_diagnostics/explana
 const errors = codes.map(([code, title]) => page(code, `${code}: ${title.replace(/`/g, "")}`, explain(code), { parent: "errors", edit: null }));
 
 // menu.json is part of the program; the rest is fetched when it is needed
-const all = [...pages, ...errors], ids = new Set(all.map(p => p.id));
+const all = [...pages, ...library.filter(p => p.parent), ...errors], ids = new Set(all.map(p => p.id));
 if (ids.size !== all.length) throw new Error("two pages have the same address");
+if (new Set(all.map(p => p.id.toLowerCase())).size !== all.length) throw new Error("two addresses differ only in case, which Windows and macOS cannot store");
 for (const p of all) for (const [, to, anchor] of p.html.matchAll(/href="(\/[^"#]*)?(?:#([^"]*))?"/g)) {
   const target = to ? all.find(q => q.id === to.slice(1)) : p;
   if (!target || (anchor && !target.html.includes(`id="${anchor}"`))) throw new Error(`${p.id} links to ${to ?? ""}#${anchor ?? ""}, which does not exist`);
@@ -141,11 +142,12 @@ for (const p of all) for (const [, to, anchor] of p.html.matchAll(/href="(\/[^"#
 rmSync("public/content", { recursive: true, force: true });
 mkdirSync("public/content", { recursive: true });
 mkdirSync("src/content", { recursive: true });
-const siblings = p => p.parent ? errors : pages;
+const siblings = p => p.parent ? all.filter(q => q.parent === p.parent) : pages;
 for (const { text, ...p } of all) {
   const list = siblings(p), i = list.findIndex(q => q.id === p.id), near = q => q && [q.id, q.title];
+  mkdirSync(dirname(`public/content/${p.id}`), { recursive: true });
   writeFileSync(`public/content/${p.id}.json`, JSON.stringify({ ...p, about: text[0][2].slice(0, 155), previous: near(list[i - 1]), next: near(list[i + 1]) }));
 }
-writeFileSync("public/content/search.json", JSON.stringify(all.map(p => ({ id: p.id, title: p.title, error: !!p.parent, text: p.text }))));
+writeFileSync("public/content/search.json", JSON.stringify(all.map(p => ({ id: p.id, title: p.title, error: p.parent === "errors", text: p.text }))));
 writeFileSync("src/content/menu.json", JSON.stringify(menu.map(([name, list]) => ({ name, pages: list.map(id => ({ id, title: pages.find(p => p.id === id).title })) })), null, 1));
-console.log(`${pages.length} pages and ${errors.length} error codes from ${repo}`);
+console.log(`${all.length - errors.length} pages and ${errors.length} error codes from ${repo}`);
