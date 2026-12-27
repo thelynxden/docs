@@ -111,7 +111,7 @@ add("Standard library", std.split(/^## (?=`lynx:)/m).slice(1).map(m => {
 const work = mkdtempSync(join(tmpdir(), "lynx-docs-")), den = join(work, "den.exe");
 execFileSync("go", ["build", "-o", den, "./cmd/den"], { cwd: join(repo, "den"), stdio: "inherit" });
 const denHelp = cmd => execFileSync(den, [cmd, "--help"], { encoding: "utf8" }).replace(/\r/g, "").trim();
-const denMd = "Den is the package manager and build tool that ships with Lynx. Run its commands inside a project folder.\n\n" + ["new", "run", "build", "test", "add", "remove", "update", "publish", "doc", "clean"].map(cmd => {
+const denMd = "Den is the package manager and build tool that ships with Lynx. Run its commands inside a project folder.\n\n" + ["new", "run", "build", "test", "add", "remove", "update", "login", "publish", "whoami", "logout", "doc", "clean"].map(cmd => {
   const help = denHelp(cmd);
   const about = help.slice(0, help.indexOf("\n\nUsage:")), usage = help.match(/Usage:\n\s+(.*)/)[1].replace(" [flags]", "");
   const flags = help.match(/\nFlags:\n([\s\S]*?)(\n\n|$)/)[1].split("\n").map(l => l.match(/^\s+(?:-\w, )?(--[\w-]+)(?: (\w+))?\s{2,}(.*)$/)).filter(f => f && f[1] !== "--help");
