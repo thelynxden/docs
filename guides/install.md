@@ -35,6 +35,18 @@ den --version
 
 Then make [your first project](/first-project).
 
+## Update Lynx
+
+`lynxup` comes with Lynx 0.1.2 and newer:
+
+```sh
+lynxup update
+```
+
+It installs the newest version the same way as the one you have, and checks the download first. `lynxup check` only says whether there is a newer version, and `lynxup update 0.1.2` installs exactly that one. If you installed Lynx with Homebrew or Scoop, `lynxup` tells you their command instead.
+
+Versions 0.1.0 and 0.1.1 do not have it: install the [newest version](https://lynxlang.dev/download) over them once.
+
 ## Set up your editor
 
 For Visual Studio Code, install [Lynxlang Den Tools](https://marketplace.visualstudio.com/items?itemName=thelynxden.lynxlang). It shows errors as you type, completes names, formats files, and runs and debugs programs.
