@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/spline-sans-mono";
+
+/* The palette comes from the logo: snow, silver fur, slate fur, black outline, blue eye. */
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-frost: #e6eaf1;
+  --color-snow: #fafbfd;
+  --color-silver: #b9bdcd;
+  --color-slate: #4b4e60;
+  --color-ink: #06070b;
+  --color-eye: #0a9bf5;
+  --color-eye-deep: #005fa8;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono Variable", ui-monospace, Consolas, monospace;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 54rem;
+  --breakpoint-xl: 74rem;
+  --animate-focus: focus 0.7s var(--ease-out);
+  --animate-arrive: arrive 0.35s var(--ease-out);
+  --animate-slide: slide 0.25s var(--ease-out);
+  @keyframes focus { from { filter: blur(14px); opacity: 0.2; } }
+  @keyframes arrive { from { opacity: 0; translate: -8px 0; } }
+  @keyframes slide { from { translate: -100% 0; } }
+}
+
+@utility wrap { width: min(1400px, 100% - 48px); margin-inline: auto; }
+@utility display { font-stretch: 116%; font-weight: 750; letter-spacing: -0.035em; line-height: 0.98; text-wrap: balance; }
+
+@layer base {
+  html { scroll-padding-top: 90px; color-scheme: light; }
+  body { background: var(--color-frost); color: var(--color-ink); font: 400 17px/1.55 var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  button { cursor: pointer; }
+  a { text-underline-offset: 0.2em; }
+  :focus-visible { outline: 3px solid var(--color-eye); outline-offset: 3px; border-radius: 4px; }
+}
+
+/* The HTML that scripts/content.mjs makes from Markdown */
+@layer components {
+  .prose { line-height: 1.65; }
+  .prose > * + * { margin-top: 18px; }
+  .prose :is(h2, h3, h4) { font-stretch: 116%; font-weight: 700; line-height: 1.15; }
+  .prose h2 { font-size: 1.75rem; letter-spacing: -0.025em; }
+  .prose * + h2 { margin-top: 56px; }
+  .prose h3 { font-size: 1.25rem; margin-top: 36px; }
+  .prose a { text-decoration: underline; text-decoration-color: var(--color-eye); text-decoration-thickness: 1.5px; }
+  .prose :is(p, li, td) a:hover { color: var(--color-eye-deep); }
+  .prose :is(h2, h3, h4) a:not(:hover) { text-decoration: none; }
+  .prose :is(ul, ol) { padding-left: 22px; }
+  .prose ul { list-style: disc; }
+  .prose ol { list-style: decimal; }
+  .prose li + li { margin-top: 8px; }
+  .prose li::marker { color: var(--color-slate); }
+  .prose code { font: 400 0.9em var(--font-mono); background: rgb(250 251 253 / 0.72); border-radius: 5px; padding: 0.12em 0.34em; overflow-wrap: break-word; }
+  .prose :is(h2, h3, h4) code { background: none; padding: 0; font-weight: 500; }
+  .prose .block { position: relative; }
+  .prose pre { background: var(--color-snow); border-radius: 12px; padding: 18px 22px; overflow-x: auto; font: 400 14.5px/1.65 var(--font-mono); }
+  .prose pre code { background: none; padding: 0; font: inherit; }
+  .prose .copy { position: absolute; top: 10px; right: 10px; font-size: 0.9rem; font-weight: 600; padding: 5px 11px; border-radius: 7px; background: var(--color-frost); transition: opacity 0.15s; }
+  .prose .copy:hover { background: var(--color-ink); color: var(--color-snow); }
+  @media (hover: hover) { .prose .block:not(:hover) .copy:not(:focus-visible) { opacity: 0; } }
+  .prose .scroll { overflow-x: auto; }
+  .prose table { border-collapse: collapse; width: 100%; font-size: 1rem; }
+  .prose :is(th, td) { text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-silver); padding: 10px 16px 10px 0; }
+  .prose thead th { font-weight: 650; border-bottom-width: 2px; }
+  .prose td:first-child code { white-space: nowrap; }
+  .tok-k { color: var(--color-eye-deep); } .tok-t { color: #574aa3; } .tok-s { color: #1b6b3a; } .tok-c { color: #62667a; } .tok-f { font-weight: 500; } .tok-n { color: #8a4b00; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
