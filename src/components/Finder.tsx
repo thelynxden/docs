@@ -1,3 +1,4 @@
+import { Search as SearchIcon } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { excerpt, searcher, words, type Hit } from "../search.ts";
 
@@ -44,10 +45,13 @@ export function Finder({ go, inputRef, className = "" }: Props) {
   }
   return (
     <div>
+      <div className="relative">
+      <SearchIcon className="pointer-events-none absolute top-1/2 left-5 -translate-y-1/2 text-[1.3rem] text-slate" />
       <input ref={inputRef} value={query} onChange={e => { setQuery(e.target.value); setAt(0); ready(); }} onFocus={ready} onKeyDown={onKeyDown}
         type="text" role="combobox" aria-expanded={hits.length > 0} aria-controls={id} aria-activedescendant={hits.length ? `${id}-${at}` : undefined}
         aria-label="Search the docs, or paste a compiler error" placeholder="Search, or paste a compiler error" autoComplete="off" spellCheck={false}
-        className="w-full rounded-xl border-2 border-ink bg-snow px-[22px] py-[18px] text-xl font-medium placeholder:font-normal placeholder:text-slate focus:outline-3 focus:outline-offset-0 focus:outline-eye" />
+        className="w-full rounded-xl border-2 border-ink bg-snow py-[18px] pr-[22px] pl-[56px] text-xl font-medium placeholder:font-normal placeholder:text-slate focus:outline-3 focus:outline-offset-0 focus:outline-eye" />
+      </div>
       <ul ref={list} id={id} role="listbox" aria-label="Results" className={`mt-3 ${hits.length ? className : ""}`}>
         {hits.map((h, i) => (
           <li key={h.href} id={`${id}-${i}`} role="option" aria-selected={i === at} onPointerMove={() => i !== at && setAt(i)} className="group">

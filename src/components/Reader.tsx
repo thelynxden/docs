@@ -1,5 +1,7 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { memo, useEffect, useRef, type MouseEvent } from "react";
 import type { Page } from "../content.ts";
+import { Github } from "./brands.tsx";
 import { Contents } from "./Contents.tsx";
 import { Menu } from "./Menu.tsx";
 
@@ -20,7 +22,7 @@ export function Reader({ page }: { page: Page }) {
         <footer className="mt-16 grid grid-cols-2 gap-4 border-t-2 border-ink pt-7 text-[1.1rem] font-[650]">
           {page.previous && <Step to={page.previous} label="Previous" />}
           {page.next && <Step to={page.next} label="Next" end />}
-          {page.edit && <a href={page.edit} className="col-span-2 mt-3 justify-self-start text-base font-normal underline underline-offset-[0.2em]">Edit this page on GitHub</a>}
+          {page.edit && <a href={page.edit} className="col-span-2 mt-3 inline-flex items-center gap-2 justify-self-start text-base font-normal underline underline-offset-[0.2em]"><Github />Edit this page on GitHub</a>}
         </footer>
       </article>
       <nav aria-label="On this page" className={`${column} text-[0.95rem] xl:block`}>{page.toc.length > 1 && <Contents toc={page.toc} />}</nav>
@@ -29,7 +31,7 @@ export function Reader({ page }: { page: Page }) {
 }
 
 function Step({ to: [id, title], label, end }: { to: [string, string]; label: string; end?: boolean }) {
-  return <a href={`/${id}`} className={`underline underline-offset-[0.2em] ${end ? "col-start-2 text-right" : ""}`}><span className="block text-[0.95rem] font-normal text-slate no-underline">{label}</span>{title}</a>;
+  return <a href={`/${id}`} className={`underline underline-offset-[0.2em] ${end ? "col-start-2 text-right" : ""}`}><span className={`flex items-center gap-1.5 text-[0.95rem] font-normal text-slate ${end ? "justify-end" : ""}`}>{!end && <ArrowLeft />}{label}{end && <ArrowRight />}</span>{title}</a>;
 }
 
 async function copy(e: MouseEvent) {

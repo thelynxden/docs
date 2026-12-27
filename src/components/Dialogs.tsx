@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { Finder } from "./Finder.tsx";
 import { Menu } from "./Menu.tsx";
@@ -26,7 +27,7 @@ export function SearchDialog({ go, ...props }: Props & { go(href: string): void 
 export function MenuDialog({ current, ...props }: Props & { current?: string }) {
   return (
     <Dialog {...props} label="Documentation menu" className="m-0 h-dvh max-h-none w-[min(330px,88vw)] p-[18px] open:animate-slide">
-      <button onClick={props.onClose} className="mb-[22px] rounded-[10px] px-4 py-1.5 text-base font-semibold shadow-[inset_0_0_0_1.5px_var(--color-ink)] hover:bg-ink hover:text-snow">Close</button>
+      <button onClick={props.onClose} className="mb-[22px] inline-flex items-center gap-2 rounded-[10px] px-4 py-1.5 text-base font-semibold shadow-[inset_0_0_0_1.5px_var(--color-ink)] hover:bg-ink hover:text-snow"><X />Close</button>
       <nav aria-label="Documentation"><Menu current={current} /></nav>
     </Dialog>
   );

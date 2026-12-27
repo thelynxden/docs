@@ -32,6 +32,8 @@
 @utility display { font-stretch: 116%; font-weight: 750; letter-spacing: -0.035em; line-height: 0.98; text-wrap: balance; }
 
 @layer base {
+  /* Icons follow the size of the text next to them */
+  .lucide, .icon { width: 1.15em; height: 1.15em; flex-shrink: 0; }
   html { scroll-padding-top: 90px; color-scheme: light; }
   body { background: var(--color-frost); color: var(--color-ink); font: 400 17px/1.55 var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
   button { cursor: pointer; }
@@ -61,6 +63,7 @@
   .prose pre { background: var(--color-snow); border-radius: 12px; padding: 18px 22px; overflow-x: auto; font: 400 14.5px/1.65 var(--font-mono); }
   .prose pre code { background: none; padding: 0; font: inherit; }
   .prose .copy { position: absolute; top: 10px; right: 10px; font-size: 0.9rem; font-weight: 600; padding: 5px 11px; border-radius: 7px; background: var(--color-frost); transition: opacity 0.15s; }
+  .prose .copy::before { content: ""; display: inline-block; width: 1.05em; height: 1.05em; margin-right: 6px; vertical-align: -0.16em; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='14' x='8' y='8' rx='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/svg%3E") center / contain no-repeat; }
   .prose .copy:hover { background: var(--color-ink); color: var(--color-snow); }
   @media (hover: hover) { .prose .block:not(:hover) .copy:not(:focus-visible) { opacity: 0; } }
   .prose .scroll { overflow-x: auto; }

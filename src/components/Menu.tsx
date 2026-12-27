@@ -1,9 +1,10 @@
+import { GroupName } from "./groups.tsx";
 import { menu } from "../content.ts";
 
 export function Menu({ current }: { current?: string }) {
   return menu.map(g => (
     <section key={g.name} className="mb-[26px]">
-      <h2 className="mb-1.5 ml-3.5 text-base/[1.4] font-bold">{g.name}</h2>
+      <h2 className="mb-1.5 ml-3.5 text-base/[1.4] font-bold"><GroupName name={g.name} /></h2>
       <ul>
         {g.pages.map(p => (
           <li key={p.id}>

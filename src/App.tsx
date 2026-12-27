@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cached, load, menu, type Page } from "./content.ts";
 import { Finder } from "./components/Finder.tsx";
+import { GroupName } from "./components/groups.tsx";
 import { Header } from "./components/Header.tsx";
 import { MenuDialog, SearchDialog } from "./components/Dialogs.tsx";
 import { Reader } from "./components/Reader.tsx";
@@ -91,7 +92,7 @@ export function App(initial: { page: Page | null; missing: boolean }) {
             <div className="columns-[4_220px] gap-10 border-t-2 border-ink pt-12 pb-[110px]">
               {menu.map(g => (
                 <section key={g.name} className="mb-[38px] break-inside-avoid">
-                  <h2 className="mb-2.5 text-[1.3rem]/[1.2] font-[750] tracking-[-0.02em] [font-stretch:116%]">{g.name}</h2>
+                  <h2 className="mb-2.5 text-[1.3rem]/[1.2] font-[750] tracking-[-0.02em] [font-stretch:116%]"><GroupName name={g.name} /></h2>
                   <ul>{g.pages.map(p => <li key={p.id}><a href={`/${p.id}`} className="inline-block py-1 hover:underline">{p.title}</a></li>)}</ul>
                 </section>
               ))}
