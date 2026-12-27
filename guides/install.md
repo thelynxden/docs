@@ -35,6 +35,16 @@ den --version
 
 Then make [your first project](/first-project).
 
+## Set up your editor
+
+For Visual Studio Code, install [Lynxlang Den Tools](https://marketplace.visualstudio.com/items?itemName=thelynxden.lynxlang). It shows errors as you type, completes names, formats files, and runs and debugs programs.
+
+```sh
+code --install-extension thelynxden.lynxlang
+```
+
+Restart VS Code after you install Lynx, so that the extension finds it.
+
 ## Build it from source
 
 You need Git, [Rust](https://rustup.rs), [Go](https://go.dev/dl/) and a C compiler.
