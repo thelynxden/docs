@@ -1,43 +1,52 @@
 # Install Lynx
 
-There is no installer yet: Lynx is in early development, and the first release isn't out. For now you build it from source, which takes a few minutes.
+One download has everything: the compiler `lynxc`, the package manager Den, the standard library, and the language server for editors.
 
-## What you need
+## Get the installer
 
-- Git
-- [Rust](https://rustup.rs), the stable version
-- A C compiler: Clang, GCC, or MSVC (Build Tools for Visual Studio, with the C++ workload)
-- [Go](https://go.dev/dl/), if you also want Den, the package manager
+[lynxlang.dev/download](https://lynxlang.dev/download) picks the right file for your computer. All files are on the [releases page](https://github.com/thelynxden/lynx/releases/latest).
 
-## Build the compiler
+| System | File | How to install |
+|---|---|---|
+| Windows 10 or 11, x64 or ARM64 | `.exe` | Run it |
+| macOS, Apple silicon or Intel | `.pkg` | Open it |
+| Debian, Ubuntu | `.deb` | `sudo apt install ./lynx*.deb` |
+| Fedora | `.rpm` | `sudo dnf install ./lynx*.rpm` |
+| Other Linux, glibc 2.35 or newer | `.tar.gz` | Unpack it and run `./install.sh` |
+
+The files are not signed yet, so Windows and macOS warn you before they run them. Every release has a `SHA256SUMS` file to [check your download](https://lynxlang.dev/download) against.
+
+## Get a C compiler
+
+Lynx uses one to link your programs:
+
+- **Windows:** Build Tools for Visual Studio, with the "Desktop development with C++" workload
+- **macOS:** Xcode Command Line Tools, from `xcode-select --install`
+- **Linux:** GCC or Clang. The `.deb` and `.rpm` packages install one if it is missing.
+
+## Check that it works
+
+Open a new terminal, so that it finds the new programs:
+
+```sh
+lynxc --version
+den --version
+```
+
+Then make [your first project](/first-project).
+
+## Build it from source
+
+You need Git, [Rust](https://rustup.rs), [Go](https://go.dev/dl/) and a C compiler.
 
 ```sh
 git clone --recursive https://github.com/thelynxden/lynx
 cd lynx
 cargo build -p lynxc --no-default-features
-```
-
-This builds `lynxc` with its C backend, which needs nothing else. The LLVM backend, used for release builds, needs LLVM as well: [Code and tooling](https://github.com/thelynxden/lynx/blob/main/docs/CODE.md) explains how to set it up.
-
-Leave the folder where it is after you build. `lynxc` remembers where it found the standard library.
-
-## Check that it works
-
-```sh
-cargo run -p lynxc --no-default-features -- run docs/examples/01-hello-world.lynx
-```
-
-It prints:
-
-```text
-Hello, Lynx!
-```
-
-## Build Den
-
-```sh
 cd den
 go build ./cmd/den
 ```
 
-Den runs `lynxc`, so put both on your `PATH`. `lynxc` is in `target/debug`.
+This builds `lynxc` with its C backend. The LLVM backend, used for release builds, needs LLVM as well: [Code and tooling](https://github.com/thelynxden/lynx/blob/main/docs/CODE.md) explains how to set it up.
+
+`lynxc` is in `target/debug`, and Den needs it on your `PATH`. Leave the folder where it is after you build: `lynxc` remembers where it found the standard library.

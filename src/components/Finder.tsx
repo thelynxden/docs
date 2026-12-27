@@ -3,7 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type R
 import { excerpt, searcher, words, type Hit } from "../search.ts";
 
 const suggested: Hit[] = [
-  ["install", "Install Lynx", "Build the compiler and run your first program"],
+  ["install", "Install Lynx", "Get the installer for Windows, macOS or Linux"],
   ["first-project", "Your first project", "Create, run and test a project with Den"],
   ["null-safety", "Null safety", "How ?, ?., ?? and !! work, and when a check is enough"],
   ["lynx-collections", "lynx:collections", "List, Map, Set and sorting"],
