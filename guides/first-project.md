@@ -9,7 +9,7 @@ den new hello
 cd hello
 ```
 
-You get two files: `lynx.yaml`, which describes the project, and `src/main.lynx`, where the program starts.
+You get two files: `project.lynxb`, which [describes the project](/project-file), and `src/main.lynx`, where the program starts.
 
 ```lynx
 void main()
@@ -68,6 +68,7 @@ PASS greetsByName
 
 ## Where to go next
 
+- [The project file](/project-file) shows how to add packages, settings, and tasks.
 - [Null safety](/null-safety) is the part of Lynx that differs most from Java.
 - [Den commands](/den) lists everything Den can do.
 - [Error codes](/errors) explains every compiler error, with a fix.

@@ -15,6 +15,8 @@ const slug = s => s.toLowerCase().replace(/<[^>]*>|`/g, "").replace(/[^a-z0-9]+/
 const plain = s => s.replace(/<pre[\s\S]*?<\/pre>|<button[\s\S]*?<\/button>/g, " ").replace(/<[^>]*>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
 const LYNX = /(\/\/.*|\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|\b(abstract|annotation|as|async|await|break|case|catch|class|continue|default|do|else|enum|export|extends|false|final|finally|for|from|if|implements|import|interface|is|native|new|null|private|protected|public|return|static|struct|super|switch|this|throw|true|try|var|void|while)\b|(@\w+|\b(?:string|boolean|character|integer|double|float|long|short|byte|u(?:byte|short|integer|long)|[A-Z]\w*)\b)|\b(\d[\w.]*)\b|\b([a-z]\w*)(?=\s*\()/g;
+// A build file: its own words, and Lynx in its tasks.
+const LYNXB = new RegExp(LYNX.source.replace("|as|", "|as|let|profile|run|task|when|include|"), "g");
 const SHELL = /(#.*)|("(?:[^"\\\n]|\\.)*")|^(\$?\s*(?:cargo|git|cd|den|lynxc|go)\b)/gm;
 const YAML = /(#.*)|("(?:[^"\\\n]|\\.)*")|^(\s*(?:- )?[\w-]+)(?=:)/gm;
 function paint(src, re) {
@@ -25,7 +27,7 @@ function paint(src, re) {
   }
   return html + esc(src.slice(at));
 }
-const grammars = { java: LYNX, lynx: LYNX, sh: SHELL, yaml: YAML };
+const grammars = { java: LYNX, lynx: LYNX, lynxb: LYNXB, sh: SHELL, yaml: YAML };
 
 const spec = read("Specification.md"), std = read("StandardLibrary.md"), grammar = read("Grammar.md");
 const chapters = Object.fromEntries(spec.split(/^## (?=\d+\. )/m).slice(1).map(c => {
@@ -101,6 +103,7 @@ const add = (group, list) => { menu.push([group, list.map(p => p.id)]); pages.pu
 add("Start here", [
   guide("install"),
   guide("first-project"),
+  guide("project-file"),
 ]);
 const chapter = n => { const c = chapters[n]; return page(c.slug, c.title, c.body, { refs: true, edit: "https://github.com/thelynxden/lynx/edit/main/docs/Specification.md" }); };
 for (const [group, list] of MENU) add(group, list.map(chapter));
@@ -111,7 +114,7 @@ add("Standard library", library.filter(p => !p.parent));
 const work = mkdtempSync(join(tmpdir(), "lynx-docs-")), den = join(work, "den.exe");
 execFileSync("go", ["build", "-o", den, "./cmd/den"], { cwd: join(repo, "den"), stdio: "inherit" });
 const denHelp = cmd => execFileSync(den, [cmd, "--help"], { encoding: "utf8" }).replace(/\r/g, "").trim();
-const denMd = "Den is the package manager and build tool that ships with Lynx. Run its commands inside a project folder.\n\n" + ["new", "run", "build", "test", "add", "remove", "update", "login", "publish", "whoami", "logout", "doc", "clean"].map(cmd => {
+const denMd = "Den is the package manager and build tool that ships with Lynx. Run its commands inside a project folder.\n\n" + ["new", "run", "build", "test", "add", "remove", "update", "login", "publish", "whoami", "logout", "task", "tasks", "fmt", "doc", "clean", "migrate"].map(cmd => {
   const help = denHelp(cmd);
   const about = help.slice(0, help.indexOf("\n\nUsage:")), usage = help.match(/Usage:\n\s+(.*)/)[1].replace(" [flags]", "");
   const flags = help.match(/\nFlags:\n([\s\S]*?)(\n\n|$)/)[1].split("\n").map(l => l.match(/^\s+(?:-\w, )?(--[\w-]+)(?: (\w+))?\s{2,}(.*)$/)).filter(f => f && f[1] !== "--help");
